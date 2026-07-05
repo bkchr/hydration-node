@@ -38,7 +38,7 @@ use frame_support::{
 	parameter_types,
 	sp_runtime::{
 		traits::{ConstU32, ConstU64, IdentityLookup},
-		FixedPointNumber, Perbill, Perquintill, RuntimeDebug,
+		FixedPointNumber, Perbill, Perquintill,
 	},
 	traits::{
 		fungible::HoldConsideration, ConstBool, Contains, EitherOf, InstanceFilter, LinearStoragePrice, PrivilegeCmp,
@@ -500,18 +500,7 @@ impl pallet_identity::Config for Runtime {
 
 /// The type used to represent the kinds of proxying allowed.
 #[derive(
-	Copy,
-	Clone,
-	Eq,
-	PartialEq,
-	Ord,
-	PartialOrd,
-	Encode,
-	Decode,
-	DecodeWithMemTracking,
-	RuntimeDebug,
-	MaxEncodedLen,
-	TypeInfo,
+	Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Encode, Decode, DecodeWithMemTracking, Debug, MaxEncodedLen, TypeInfo,
 )]
 pub enum ProxyType {
 	Any,

@@ -324,9 +324,7 @@ pub mod pallet {
 	}
 
 	//NOTE: these errors should never happen.
-	#[derive(
-		Encode, Decode, DecodeWithMemTracking, Eq, PartialEq, TypeInfo, frame_support::PalletError, RuntimeDebug,
-	)]
+	#[derive(Encode, Decode, DecodeWithMemTracking, Eq, PartialEq, TypeInfo, frame_support::PalletError, Debug)]
 	pub enum InconsistentStateError {
 		/// Mapping of `deposit_id` to `position_id` was not fond in the storage.
 		MissingLpPosition,
@@ -1054,8 +1052,7 @@ pub mod pallet {
 		#[pallet::weight({
 			let entries = match &farm_entries {
 				Some(entries) => entries.len() as u32,
-				None => 0,
-			};
+				None => 0};
 			<T as Config>::WeightInfo::add_liquidity_stableswap_omnipool_and_join_farms(entries)
 				.saturating_add(<T as Config>::WeightInfo::price_adjustment_get().saturating_mul(entries as u64))
 		})]

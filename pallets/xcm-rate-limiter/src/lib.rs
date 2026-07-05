@@ -77,7 +77,6 @@ use sp_core::MaxEncodedLen;
 use sp_runtime::traits::AtLeast32BitUnsigned;
 use sp_runtime::traits::BlockNumberProvider;
 use sp_runtime::traits::Convert;
-use sp_runtime::RuntimeDebug;
 use sp_runtime::SaturatedConversion;
 use sp_std::vec::Vec;
 use xcm::lts::prelude::*;
@@ -90,11 +89,10 @@ mod tests;
 // Re-export pallet items so that they can be accessed from the crate namespace.
 pub use pallet::*;
 
-#[derive(Clone, Default, Encode, Decode, RuntimeDebug, MaxEncodedLen, TypeInfo, Eq, PartialEq)]
+#[derive(Clone, Default, Encode, Decode, Debug, MaxEncodedLen, TypeInfo, Eq, PartialEq)]
 pub struct AccumulatedAmount {
 	pub amount: u128,
-	pub last_updated: RelayChainBlockNumber,
-}
+	pub last_updated: RelayChainBlockNumber}
 
 #[frame_support::pallet]
 pub mod pallet {
@@ -168,8 +166,7 @@ impl<T: Config> Pallet<T> {
 			ReserveAssetDeposited(multi_assets) | ReceiveTeleportedAsset(multi_assets) => {
 				multi_assets.inner().iter().flat_map(get_loc_and_amount).collect()
 			}
-			_ => Vec::new(),
-		}
+			_ => Vec::new()}
 	}
 }
 
@@ -177,10 +174,8 @@ fn get_loc_and_amount(m: &MultiAsset) -> Option<(Location, u128)> {
 	match m.id {
 		AssetId::Concrete(location) => match m.fun {
 			Fungibility::Fungible(amount) => Some((location, amount)),
-			_ => None,
-		},
-		_ => None,
-	}
+			_ => None},
+		_ => None}
 }
 
 impl<T: Config> XcmDeferFilter<T::RuntimeCall> for Pallet<T> {
@@ -239,8 +234,7 @@ impl<T: Config> XcmDeferFilter<T::RuntimeCall> for Pallet<T> {
 				location,
 				AccumulatedAmount {
 					amount: new_accumulated_amount,
-					last_updated: current_time,
-				},
+					last_updated: current_time},
 			);
 
 			total_deferred_by = deferred_by.max(total_deferred_by);

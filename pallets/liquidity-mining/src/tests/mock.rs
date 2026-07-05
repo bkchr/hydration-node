@@ -34,18 +34,7 @@ pub use frame_support::storage::with_transaction;
 pub use sp_runtime::TransactionOutcome;
 
 #[derive(
-	Encode,
-	Decode,
-	DecodeWithMemTracking,
-	Eq,
-	PartialEq,
-	Copy,
-	Clone,
-	PartialOrd,
-	Ord,
-	MaxEncodedLen,
-	RuntimeDebug,
-	TypeInfo,
+	Encode, Decode, DecodeWithMemTracking, Eq, PartialEq, Copy, Clone, PartialOrd, Ord, MaxEncodedLen, Debug, TypeInfo,
 )]
 #[repr(u8)]
 pub enum ReserveIdentifier {
@@ -133,8 +122,7 @@ frame_support::construct_runtime!(
 		//This LM instance is using dummy oracle for price_adjustment
 		LiquidityMining3: liq_mining::<Instance3>,
 		Tokens: orml_tokens,
-		Balances: pallet_balances,
-	}
+		Balances: pallet_balances}
 );
 
 parameter_types! {
